@@ -1,0 +1,55 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Data.SqlClient;
+using System.Data;
+using CrystalDecisions.CrystalReports.Engine;
+using CrystalDecisions.Shared;
+
+namespace JobPortal
+{
+    public partial class UserReport : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            SqlConnection cn = new SqlConnection(@"Data Source=.\SQLEXPRESS;Initial Catalog=JobPortal;Integrated Security=True");
+            string query = "SELECT * FROM [User] ";
+            SqlCommand cmd = new SqlCommand(query, cn);
+            SqlDataAdapter ad = new SqlDataAdapter(cmd);
+            DataSet ds = new DataSet();
+            ad.Fill(ds, "User");
+            CrystalReport5 rpt = new CrystalReport5();
+            rpt.SetDataSource(ds);
+            CrystalReportViewer1.ReportSource = rpt;
+            //crystalReportViewer1.ReportSource = rpt;
+            rpt.ExportToHttpResponse(ExportFormatType.PortableDocFormat, Response, false, "User");
+            cn.Close();
+        }
+    }
+}
+
+
+
+
+
+
+
+ protected void Button1_Click(object sender, EventArgs e)
+        {
+            //SqlConnection cn = new SqlConnection(@"Data Source = (localdb)\MSSqlLocalDb; Initial Catalog = Parking; Integrated Security = True");
+            //string query = "select * from R2 where Address='" + TextBox1.Text + "'";
+            //SqlCommand cmd = new SqlCommand(query, cn);
+            //SqlDataAdapter ad = new SqlDataAdapter(cmd);
+            //DataSet ds = new DataSet(); https://localhost:44362/WebForm1.aspx.cs
+            //ad.Fill(ds, "R2");
+            //CrystalReport1 rpt = new CrystalReport1();
+            //rpt.SetDataSource(ds);
+            //rpt.SetParameterValue("My Parameter", TextBox1.Text);
+            //CrystalReportViewer1.ReportSource = rpt;
+            ////crystalReportViewer1.ReportSource = rpt;
+            //rpt.ExportToHttpResponse(ExportFormatType.PortableDocFormat, Response, false, " report");
+            //cn.Close();
+        }
